@@ -1,13 +1,16 @@
 
 const express = require('express');
+const path = require('path');
 const app = express();
 
 // Port configuration
 const PORT = process.env.PORT || 8080;
 
 // Serve frontend files
-app.use(express.static('public'));
-
+app.use(express.static(path.join(__dirname, 'public')));
+app.get('/', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
 // API 1: Cloud Services
 app.get('/api/services', (req, res) => {
     const services = [
